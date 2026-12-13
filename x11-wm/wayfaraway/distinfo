@@ -1,3 +1,5 @@
-TIMESTAMP = 1795588391
-SHA256 (leakingmemory-wayfaraway-0.1.2_GH0.tar.gz) = 96feaa900d924a9d51df17b2f4a674b1c8ed8be341e886c6197f065a2d0f6aa0
-SIZE (leakingmemory-wayfaraway-0.1.2_GH0.tar.gz) = 86592
+TIMESTAMP = 1797165837
+SHA256 (leakingmemory-wayfaraway-0.1.3_GH0.tar.gz) = 419a660b9ef3d6f2d1148f1d8048a555894e3547f626fbd7d472ca7d6a36b651
+SIZE (leakingmemory-wayfaraway-0.1.3_GH0.tar.gz) = 88781
+SHA256 (FreeRDP-FreeRDP-3.34.2_GH0.tar.gz) = 257b0a89562166adc3e752a2425a4e26dead741f2eaed8afefb741c8f631d187
+SIZE (FreeRDP-FreeRDP-3.34.2_GH0.tar.gz) = 12175105

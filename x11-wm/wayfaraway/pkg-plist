@@ -1,0 +1,2 @@
+bin/wayfaraway
+@sample etc/pam.d/wayfaraway.sample
