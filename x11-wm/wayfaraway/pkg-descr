@@ -1,0 +1,9 @@
+wayfaraway is a headless Wayland compositor that you use over RDP. It runs
+as a long-lived service for one user, so the desktop and its applications
+keep running between connections. Every connection starts at a lock screen
+that checks the user's password through PAM.
+
+It supports multiple monitors, the clipboard, and audio and microphone
+through PipeWire, and has a classic desktop with a launcher built from XDG
+.desktop files. By default it only listens on localhost.
+
