@@ -1,5 +1,5 @@
 PORTNAME=	wayfaraway
-DISTVERSION=	0.1.3
+DISTVERSION=	0.1.4
 CATEGORIES=	x11-wm net
 
 MAINTAINER=	sigsegv@radiotube.org
