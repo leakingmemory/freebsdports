@@ -15,6 +15,7 @@ LICENSE_FILE_APACHE20=	${WRKSRC_freerdp}/LICENSE
 
 BUILD_DEPENDS=	evdev-proto>0:devel/evdev-proto
 LIB_DEPENDS=	libwlroots-0.20.so:x11-toolkits/wlroots020 \
+		libepoll-shim.so:devel/libepoll-shim \
 		libwayland-server.so:graphics/wayland \
 		libxkbcommon.so:x11/libxkbcommon \
 		libpixman-1.so:x11/pixman
