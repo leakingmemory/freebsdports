@@ -1,3 +1,2 @@
 bin/wayfaraway
 @sample etc/pam.d/wayfaraway.sample
-etc/rc.d/wayfaraway
