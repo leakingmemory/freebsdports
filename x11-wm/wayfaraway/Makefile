@@ -19,6 +19,9 @@ LIB_DEPENDS=	libwlroots-0.20.so:x11-toolkits/wlroots020 \
 		libwayland-server.so:graphics/wayland \
 		libxkbcommon.so:x11/libxkbcommon \
 		libpixman-1.so:x11/pixman
+# The lock screen and desktop draw their text with "Sans"; a headless
+# machine may have no fonts at all.
+RUN_DEPENDS=	dejavu>0:x11-fonts/dejavu
 
 USES=		cmake compiler:c++20-lang gnome pkgconfig ssl
 USE_GITHUB=	yes
