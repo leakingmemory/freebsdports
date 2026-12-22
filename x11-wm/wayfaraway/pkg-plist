@@ -1,2 +1,3 @@
 bin/wayfaraway
+@(root,wheel,4511) libexec/wayfaraway-chkpwd
 @sample etc/pam.d/wayfaraway.sample

@@ -1,5 +1,5 @@
 PORTNAME=	wayfaraway
-DISTVERSION=	0.1.5
+DISTVERSION=	0.2.0
 CATEGORIES=	x11-wm net
 
 MAINTAINER=	sigsegv@radiotube.org
@@ -33,7 +33,9 @@ USE_RC_SUBR=	wayfaraway
 # Ports install under PREFIX; OpenPAM also reads /usr/local/etc/pam.d.
 CMAKE_ARGS=	-DWAYFARAWAY_PAM_DIR=${PREFIX}/etc/pam.d \
 		-DWAYFARAWAY_FREERDP_SOURCE_DIR=${WRKSRC_freerdp}
-CMAKE_ON=	WAYFARAWAY_BUNDLED_FREERDP
+# The lock screen checks passwords through the setuid helper
+# libexec/wayfaraway-chkpwd: on FreeBSD only root can read the hashes.
+CMAKE_ON=	WAYFARAWAY_BUNDLED_FREERDP WAYFARAWAY_CHKPWD
 CMAKE_OFF=	WAYFARAWAY_RC WAYFARAWAY_SYSTEMD WAYFARAWAY_OPENRC \
 		WAYFARAWAY_RUNIT WAYFARAWAY_S6 WAYFARAWAY_DINIT
 
