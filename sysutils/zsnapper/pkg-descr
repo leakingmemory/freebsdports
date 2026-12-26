@@ -1,0 +1,8 @@
+zsnapper makes a daily backup of a list of ZFS datasets. At a set time it
+takes a snapshot of each dataset, writes the contents of the snapshots to a
+dated directory as .tar.bz2 files, and destroys the snapshots again.
+
+The new backup can then be copied to other machines with rsync over ssh,
+with commands run there before and after. zsnapper can also take in backups
+that other machines have uploaded, and delete old backups, keeping a number
+of daily and weekly ones.

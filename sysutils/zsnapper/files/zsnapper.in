@@ -1,0 +1,44 @@
+#!/bin/sh
+
+# PROVIDE: zsnapper
+# REQUIRE: LOGIN
+# KEYWORD: shutdown
+#
+# zsnapper: daily backups of ZFS snapshots.
+#
+# To start it at boot:
+#
+#   sysrc zsnapper_enable=YES
+#
+# Optional:
+#
+#   zsnapper_config   config file (default: %%PREFIX%%/etc/zsnapper.json)
+#   zsnapper_log      log file (default: /var/log/zsnapper.log)
+#   zsnapper_umask    umask for the backups (default: 077, only root can
+#                     read them)
+
+. /etc/rc.subr
+
+name="zsnapper"
+desc="Daily backups of ZFS snapshots"
+rcvar="zsnapper_enable"
+
+load_rc_config $name
+
+: ${zsnapper_enable:="NO"}
+: ${zsnapper_config:="%%PREFIX%%/etc/zsnapper.json"}
+: ${zsnapper_log:="/var/log/zsnapper.log"}
+: ${zsnapper_umask:="077"}
+
+required_files="${zsnapper_config}"
+pidfile="/var/run/${name}.pid"
+
+# zsnapper stays in the foreground, so daemon(8) runs it. It exits when an
+# upload fails: -R starts it again, and it waits for the next daily run.
+# -H reopens the log for newsyslog. Without stdbuf(1), its messages stay in a
+# buffer for a long time, and are repeated by the processes it forks.
+command="/usr/sbin/daemon"
+command_args="-f -H -R 60 -P ${pidfile} -o ${zsnapper_log} \
+	/usr/bin/stdbuf -oL %%PREFIX%%/sbin/zsnapper ${zsnapper_config}"
+
+run_rc_command "$1"

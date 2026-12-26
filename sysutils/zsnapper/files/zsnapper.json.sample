@@ -1,0 +1,14 @@
+{
+    "type": "ZFS",
+    "hours": 2,
+    "minutes": 0,
+    "daily": [
+        "zroot/home"
+    ],
+    "targetDirectory": "/backup",
+    "uploads": [],
+    "imports": [],
+    "applyRetention": [],
+    "retentionDays": 9,
+    "retentionWeeks": 5
+}

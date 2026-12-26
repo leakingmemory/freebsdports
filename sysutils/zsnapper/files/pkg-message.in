@@ -1,0 +1,53 @@
+[
+{ type: install
+  message: <<EOM
+zsnapper runs as root. Once a day it writes each dataset in "daily" to
+<targetDirectory>/daily/<date and time> as a .tar.bz2 file.
+
+1. Edit %%PREFIX%%/etc/zsnapper.json. The target directory must exist, and the
+   datasets must be mounted. Child datasets are not included: list them too.
+
+   "uploads" copies the new backup to other machines with rsync over ssh. As
+   nobody is there to answer ssh, root needs a key without a passphrase, and
+   the host key must be known. "before" and "after" are optional commands to
+   run there:
+
+     "uploads": [ {
+         "ssh": "backup@host.example.org",
+         "uploadDirectory": "/incoming/uploading",
+         "before": [ [ "mkdir", "-p", "/incoming/uploading" ] ],
+         "after": [ [ "mv /incoming/uploading/* /incoming/done/" ] ]
+     } ]
+
+   "imports" moves everything in a directory to another one and changes the
+   owner:
+
+     "imports": [ {
+         "fromDirectory": "/incoming/done",
+         "targetDirectory": "/backup/otherhost",
+         "targetUid": "root",
+         "targetGid": "wheel"
+     } ]
+
+   "applyRetention" is a list of directories to delete old backups from, such
+   as "/backup/daily". Everything in them is deleted, whatever it is, except
+   the backups of the last "retentionDays" days and one for each of the
+   "retentionWeeks" - 1 weeks before that. By default, nothing older than
+   about five weeks is kept.
+
+2. Start it:
+
+     sysrc zsnapper_enable=YES
+     service zsnapper start
+
+   The log is /var/log/zsnapper.log.
+
+If zsnapper is stopped during a backup, or the machine goes down, snapshots
+named @backupsnap may be left behind. Datasets that have one are not backed up
+until it is destroyed:
+
+     zfs list -t snapshot | grep @backupsnap
+     zfs destroy zroot/home@backupsnap
+EOM
+}
+]
